@@ -1,0 +1,311 @@
+/*
+ * Public-site motion + utility styles. Imported by SiteHeader so it loads on
+ * every public page. Everything here degrades to a static, readable state
+ * under prefers-reduced-motion (see the block at the bottom).
+ */
+
+/* ---------------------------------------------------------------- hero */
+@keyframes mp-rise {
+  from {
+    transform: translate3d(0, 108%, 0) rotate(1.5deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+}
+@keyframes mp-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mp-scale-in {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes mp-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes mp-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes mp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 168, 74, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(217, 168, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 168, 74, 0);
+  }
+}
+@keyframes mp-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes mp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mp-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mp-line > span {
+  display: block;
+  animation: mp-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.12s);
+  transform-origin: 0 100%;
+}
+/* Word-by-word headline reveal: each word rises out of its own mask. */
+.mp-wline {
+  display: block;
+}
+.mp-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.07em 0.14em 0;
+  margin: 0 -0.07em -0.14em 0;
+}
+.mp-w > span {
+  display: inline-block;
+  animation: mp-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--base, 0.3s) + var(--i, 0) * 0.07s);
+  transform-origin: 0 100%;
+}
+.mp-fade-up {
+  animation: mp-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.mp-fade {
+  animation: mp-fade 1.2s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+.mp-scale-in {
+  animation: mp-scale-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.mp-draw {
+  transform-origin: left center;
+  animation: mp-draw 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.mp-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--gold-bright), transparent);
+  animation: mp-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.mp-live {
+  animation: mp-pulse 2s infinite;
+}
+.mp-spin-slow {
+  animation: mp-spin 60s linear infinite;
+}
+
+/* ------------------------------------------------------------- marquee */
+.mp-marquee-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+.mp-marquee {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: mp-marquee var(--dur, 40s) linear infinite;
+}
+.mp-marquee-wrap:hover .mp-marquee,
+.mp-marquee-wrap:focus-within .mp-marquee {
+  animation-play-state: paused;
+}
+
+/* ---------------------------------------------------------- utilities */
+.mp-video-grade {
+  background:
+    radial-gradient(110% 80% at 10% 100%, rgba(12, 21, 18, 0.85) 0%, rgba(12, 21, 18, 0.25) 50%, transparent 75%),
+    linear-gradient(180deg, rgba(12, 21, 18, 0.6) 0%, rgba(12, 21, 18, 0) 22%, rgba(12, 21, 18, 0.05) 55%, rgba(12, 21, 18, 0.9) 100%);
+}
+.mp-vignette {
+  box-shadow: inset 0 0 160px 20px rgba(0, 0, 0, 0.4);
+}
+.mp-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 241, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 241, 232, 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%, 100% 25%;
+}
+.mp-no-scrollbar {
+  scrollbar-width: none;
+}
+.mp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.mp-text-shadow {
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* FAQ disclosure */
+.mp-faq summary {
+  list-style: none;
+}
+.mp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.mp-faq[open] .mp-faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Link with a sliding underline in the three house colours */
+.mp-link {
+  background-image: linear-gradient(90deg, var(--lok), var(--gold-bright), var(--rajya));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mp-link:hover,
+.mp-link:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Oversized outlined type (marquee, numerals). */
+.mp-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+.mp-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-bright);
+}
+
+/* Custom cursor (only mounted on fine pointers with motion allowed). */
+.mp-cursor-on,
+.mp-cursor-on a,
+.mp-cursor-on button,
+.mp-cursor-on [role="button"] {
+  cursor: none;
+}
+.mp-cursor-on input,
+.mp-cursor-on textarea,
+.mp-cursor-on select,
+.mp-cursor-on [contenteditable="true"] {
+  cursor: auto;
+}
+
+/* Horizontal journey: grid by default, a single row once pinned by JS. */
+.mp-rail[data-pinned="true"] .mp-rail-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  gap: 1.5rem;
+}
+.mp-rail[data-pinned="true"] .mp-rail-card {
+  width: min(460px, 34vw);
+  flex: none;
+}
+.mp-rail[data-pinned="true"] .mp-rail-pinned-only {
+  display: flex;
+}
+
+/* Bicameral split: two stacked panels by default; one pinned stage with a
+   scroll-driven wipe once enhanced by JS on large screens. */
+.mp-bi {
+  --split: 100;
+}
+.mp-bi-divider {
+  display: none;
+}
+.mp-bi[data-wipe="true"] .mp-bi-stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+.mp-bi[data-wipe="true"] .mp-bi-layer {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.mp-bi[data-wipe="true"] .mp-bi-lok {
+  clip-path: inset(0 calc(100% - var(--split) * 1%) 0 0);
+}
+.mp-bi[data-wipe="true"] .mp-bi-rajya {
+  clip-path: inset(0 0 0 calc(var(--split) * 1%));
+}
+.mp-bi[data-wipe="true"] .mp-bi-divider {
+  display: flex;
+  left: calc(var(--split) * 1%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-w > span,
+  .mp-line > span,
+  .mp-fade-up,
+  .mp-fade,
+  .mp-scale-in,
+  .mp-draw {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mp-marquee {
+    animation-duration: 90s !important;
+    animation-play-state: running;
+  }
+  .mp-cue::after,
+  .mp-live,
+  .mp-spin-slow {
+    animation: none !important;
+  }
+}
+
+@keyframes mp-spin { to { transform: rotate(360deg); } }
+.mp-spin-slow { animation: mp-spin 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .mp-spin-slow { animation: none; } }
+
+@media (max-width: 767px) {
+  .mp-video-grade {
+    background: linear-gradient(180deg, rgba(12, 21, 18, 0.7) 0%, rgba(12, 21, 18, 0.35) 30%, rgba(12, 21, 18, 0.7) 60%, rgba(12, 21, 18, 0.95) 100%);
+  }
+}

@@ -1,0 +1,391 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * MP LEAD design tokens — "Sansad" palette.
+ * Drawn from the new Parliament building: Lok Sabha green, Rajya Sabha red,
+ * the gold of the Ashoka Chakra and the red-and-buff sandstone of the facade.
+ */
+:root {
+  /* core neutrals */
+  --ink: #12161a; /* primary text, dark grounds */
+  --ink-soft: #545b63; /* secondary text */
+  --ink-mute: #858b92; /* tertiary text, captions */
+  --paper: #f5f1e8; /* public site ground — sandstone ivory */
+  --paper-dim: #ebe4d5; /* alternate public section ground */
+  --card: #fffdf8; /* raised surfaces on paper */
+  --line: #e2dacb; /* hairlines on paper */
+  --chamber: #0c1512; /* deep chamber green-black (dark sections) */
+  --chamber-2: #13201b; /* raised surface on chamber */
+  --chamber-line: #24332d;
+
+  /* brand accents */
+  --lok: #1f6b52; /* Lok Sabha green */
+  --lok-soft: #e3efe9;
+  --rajya: #9b2c25; /* Rajya Sabha red */
+  --rajya-soft: #f6e6e3;
+  --gold: #b8872f; /* Ashoka Chakra gold */
+  --gold-bright: #d9a84a;
+  --gold-soft: #f5ecd9;
+  --sandstone: #c9a27a;
+
+  /* semantic (dashboards) */
+  --ok: #217a4f;
+  --ok-soft: #e4f2ea;
+  --warn: #a36300;
+  --warn-soft: #fbf0dc;
+  --bad: #b3261e;
+  --bad-soft: #fbe8e6;
+  --info: #255f9e;
+  --info-soft: #e5eef8;
+
+  /* dashboard surfaces */
+  --dash-bg: #f6f5f1;
+  --dash-card: #ffffff;
+  --dash-line: #e6e3db;
+  --dash-side: #0e1814;
+
+  /* legacy aliases used by older components */
+  --saffron: var(--gold-bright);
+  --saffron-deep: var(--gold);
+  --maroon: var(--rajya);
+  --green: var(--lok);
+  --blue: var(--info);
+  --amber: var(--warn);
+  --red: var(--bad);
+
+  /* shadcn tokens */
+  --background: var(--dash-bg);
+  --foreground: var(--ink);
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #efece4;
+  --secondary-foreground: var(--ink);
+  --muted: #efece4;
+  --muted-foreground: var(--ink-soft);
+  --accent: #efece4;
+  --accent-foreground: var(--ink);
+  --destructive: var(--bad);
+  --border: var(--dash-line);
+  --input: #d9d5cb;
+  --ring: var(--gold);
+  --chart-1: var(--lok);
+  --chart-2: var(--gold);
+  --chart-3: var(--rajya);
+  --chart-4: var(--info);
+  --chart-5: var(--sandstone);
+  --radius: 0.625rem;
+  --sidebar: var(--dash-side);
+  --sidebar-foreground: #e8ece9;
+  --sidebar-primary: var(--gold-bright);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: #17251f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1f2d27;
+  --sidebar-ring: var(--gold);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-chamber: var(--chamber);
+  --color-chamber-2: var(--chamber-2);
+  --color-chamber-line: var(--chamber-line);
+  --color-lok: var(--lok);
+  --color-lok-soft: var(--lok-soft);
+  --color-rajya: var(--rajya);
+  --color-rajya-soft: var(--rajya-soft);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-soft: var(--gold-soft);
+  --color-sandstone: var(--sandstone);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-dash-bg: var(--dash-bg);
+  --color-dash-card: var(--dash-card);
+  --color-dash-line: var(--dash-line);
+  --color-dash-side: var(--dash-side);
+  --color-saffron: var(--saffron);
+  --color-saffron-deep: var(--saffron-deep);
+  --color-maroon: var(--maroon);
+  --color-green: var(--green);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-hindi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --font-grotesque: "Manrope Variable", "Manrope", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--gold-bright);
+    color: var(--ink);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ------------------------------------------------------------------ type */
+
+/* Editorial display — Fraunces at large optical size. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+.display em,
+.display i {
+  font-style: italic;
+  font-weight: 340;
+}
+
+.serif {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.hindi {
+  font-family: var(--font-hindi);
+  letter-spacing: 0;
+}
+
+.grotesque {
+  font-family: var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero";
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mask-reveal primitive: the child slides up out of an overflow-clipped line. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.gradient-underline {
+  position: relative;
+}
+.gradient-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--lok), var(--gold), var(--rajya));
+  transition: width 0.45s var(--ease-out-expo);
+}
+.gradient-underline:hover::after {
+  width: 100%;
+}
+
+/* Subtle film grain for the public site only. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Parliament floor pattern — a quiet radial seating motif for dark grounds. */
+.chamber-pattern {
+  background-image: repeating-radial-gradient(
+      circle at 50% 120%,
+      transparent 0 22px,
+      rgba(217, 168, 74, 0.07) 22px 23px
+    ),
+    radial-gradient(ellipse at 50% 120%, rgba(31, 107, 82, 0.35), transparent 60%);
+}
+
+/* Dashboard scrollbars */
+.dash-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cfcabe transparent;
+}
+
+/* Prose for CMS/markdown bodies */
+.prose-mp {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.prose-mp > * + * {
+  margin-top: 1.1em;
+}
+.prose-mp h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 2em;
+  letter-spacing: -0.01em;
+}
+.prose-mp h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-top: 1.6em;
+}
+.prose-mp a {
+  color: var(--lok);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-mp ul,
+.prose-mp ol {
+  padding-left: 1.3em;
+}
+.prose-mp ul {
+  list-style: disc;
+}
+.prose-mp ol {
+  list-style: decimal;
+}
+.prose-mp li + li {
+  margin-top: 0.35em;
+}
+.prose-mp blockquote {
+  border-left: 3px solid var(--gold);
+  padding-left: 1em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
